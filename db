@@ -1,0 +1,33 @@
+CREATE DATABASE IF NOT EXISTS visitor_management;
+USE visitor_management;
+
+CREATE TABLE IF NOT EXISTS visitors (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    rfid VARCHAR(50) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    company VARCHAR(100),
+    purpose VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS visits (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    visitor_id INT NOT NULL,
+    checkin DATETIME NOT NULL,
+    checkout DATETIME DEFAULT NULL,
+    FOREIGN KEY (visitor_id) REFERENCES visitors(id)
+);
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+
+-- Sample visitors
+INSERT INTO visitors (rfid, name, company, purpose) VALUES
+('ABC123', 'John Doe', 'XYZ Corp', 'Meeting'),
+('DEF456', 'Jane Smith', 'ABC Ltd', 'Delivery');
+
+-- Sample admin user (password: admin123)
+INSERT INTO users (username, password) VALUES
+('admin', '$2y$10$OQ4wRpmh9gC0OQ1T3J4ee.P9xu3vIPXqPa4STj1aYq1r6QmD7a0La');
